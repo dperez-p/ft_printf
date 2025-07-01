@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 16:40:16 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/05/23 11:23:24 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/07/01 10:05:54 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,8 @@ static int	ft_strlen(const char *str)
 /* Return string */
 int	ft_putstr(char *str)
 {
-	int	len;
-
-	if (!str)
-		str = 0;
-	len = ft_strlen(str);
-	return (write(1, str, len));
+	if (str == NULL)
+		return (write(1, "(null)", 6));
+	else
+		return (write(1, str, ft_strlen(str)));
 }

@@ -6,19 +6,14 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 17:05:59 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/05/24 16:11:32 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/07/01 10:02:03 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void	ft_putchar_fd(char c, int fd)
-{
-	write(fd, &c, 1);
-}
-
 /*Count the leng of the hex*/
-static int	ft_ptr_len(uintptr_t num)
+static int	ft_put_digits(unsigned long long num)
 {
 	int	len;
 
@@ -31,21 +26,14 @@ static int	ft_ptr_len(uintptr_t num)
 	return (len);
 }
 
-/*Pointer to hex*/
-static void	ft_put_ptr(uintptr_t num)
+/*Pointer to hex using recurisvity */
+static void	ft_put_ptr(unsigned long long num)
 {
+	static char	digits[] = "0123456789abcdef";
+
 	if (num >= 16)
-	{
 		ft_put_ptr(num / 16);
-		ft_put_ptr(num % 16);
-	}
-	else
-	{
-		if (num <= 9)
-			ft_putchar_fd((num + '0'), 1);
-		else
-			ft_putchar_fd((num - 10 + 'a'), 1);
-	}
+	write(1, &digits[num % 16], 1);
 }
 
 /*Print the adress of a pointer or any variable,
@@ -53,18 +41,9 @@ output is in hexadecimal value.*/
 
 int	ft_print_ptr(void *ptr)
 {
-	int			lenght;
-	uintptr_t	pointer;
-
-	pointer = (uintptr_t)ptr;
-	lenght = 0;
-	lenght += write(1, "0x", 2);
-	if (ptr == 0)
-		lenght += write(1, "0", 1);
-	else
-	{
-		ft_put_ptr(pointer);
-		lenght += ft_ptr_len(pointer);
-	}
-	return (lenght);
+	if (ptr == NULL)
+		return (write(1, "(nil)", 5));
+	write(1, "0x", 2);
+	ft_put_ptr((unsigned long long)ptr);
+	return (ft_put_digits((unsigned long long)ptr) + 2);
 }

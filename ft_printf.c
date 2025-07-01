@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 17:40:03 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/05/24 16:11:26 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/07/01 10:00:37 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,23 @@
 /*Passing the format*/
 static int	ft_format(va_list args, const char format)
 {
-	int	print_l;
-
-	print_l = 0;
 	if (format == 'c')
-		print_l += ft_putchar(va_arg(args, int));
+		return (ft_putchar(va_arg(args, int)));
 	else if (format == 's')
-		print_l += ft_putstr(va_arg(args, char *));
+		return (ft_putstr(va_arg(args, char *)));
 	else if (format == 'p')
-		print_l += ft_print_ptr(va_arg(args, void *));
+		return (ft_print_ptr(va_arg(args, void *)));
 	else if (format == 'd' || format == 'i')
-		print_l += ft_putnbr(va_arg(args, int));
+		return (ft_putnbr(va_arg(args, int)));
 	else if (format == 'u')
-		print_l += ft_print_unsigned(va_arg(args, unsigned int));
+		return (ft_print_unsigned(va_arg(args, unsigned int)));
 	else if (format == 'x')
-		print_l += ft_print_hex(va_arg(args, unsigned int), "0123456789abcdef");
+		return (ft_print_hex(va_arg(args, unsigned int), "0123456789abcdef"));
 	else if (format == 'X')
-		print_l += ft_print_hex(va_arg(args, unsigned int), "0123456789ABCDEF");
+		return (ft_print_hex(va_arg(args, unsigned int), "0123456789ABCDEF"));
 	else if (format == '%')
-	{
-		print_l += ft_putchar('%');
-	}
-	return (print_l);
+		return (ft_putchar('%'));
+	return (1);
 }
 
 /*Main fuction*/
